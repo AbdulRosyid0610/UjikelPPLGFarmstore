@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FarmStore ID - Jual Beli Hewan Ternak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Inter", sans-serif; background-color: #fefcf5; color: #2d3e2b; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .navbar { background: rgba(255,255,245,0.98); backdrop-filter: blur(2px); position: sticky; top: 0; z-index: 1000; }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; flex-wrap: wrap; }
+        .logo { font-size: 1.7rem; font-weight: 800; background: linear-gradient(135deg, #2b6e3c 0%, #3b8a4a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; cursor: pointer; }
+        .logo span { color: #e7b42c; background: none; }
+        .nav-links { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: #2d3e2b; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: #2b6e3c; }
+        .btn-outline { border: 1.5px solid #2b6e3c; padding: 8px 20px; border-radius: 40px; background: transparent; font-weight: 600; color: #2b6e3c; cursor: pointer; }
+        .btn-outline:hover { background: #2b6e3c; color: white; }
+        .user-info { display: flex; align-items: center; gap: 12px; background: #faf7e4; padding: 6px 16px; border-radius: 40px; }
+        .logout-btn { background: none; border: none; color: #dc3545; cursor: pointer; font-weight: 600; }
+        .hero { background: linear-gradient(105deg, #fff 0%, #f6f8ef 100%); padding: 70px 0 60px; }
+        .hero-grid { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .hero-content { flex: 1; }
+        .hero-badge { background: #eef5e9; display: inline-block; padding: 6px 18px; border-radius: 60px; font-size: 0.85rem; font-weight: 600; color: #1f532c; margin-bottom: 20px; }
+        .hero-content h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.2; color: #1e3a2b; margin-bottom: 20px; }
+        .hero-content p { font-size: 1.1rem; color: #6b6e5c; margin-bottom: 35px; }
+        .btn-primary { background: #2b6e3c; padding: 14px 36px; border-radius: 50px; border: none; color: white; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-primary:hover { background: #1f532c; }
+        .hero-slideshow { flex: 1; border-radius: 48px; overflow: hidden; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08); height: 380px; background: #eef2e5; }
+        .hero-slideshow img { width: 100%; height: 100%; object-fit: cover; }
+        .features, .product-section { padding: 80px 0; }
+        .features { background: white; }
+        .product-section { background: #f3f0e4; }
+        .section-title { text-align: center; font-size: 2.4rem; font-weight: 800; margin-bottom: 16px; color: #1e422b; }
+        .section-sub { text-align: center; color: #6b6e5c; margin-bottom: 50px; font-size: 1.1rem; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .feature-card { background: #faf7e4; padding: 35px 24px; text-align: center; border-radius: 36px; border: 1px solid #e9e5d8; }
+        .feature-card i { font-size: 2.5rem; color: #2b6e3c; margin-bottom: 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
+        .product-card { background: white; border-radius: 32px; overflow: hidden; box-shadow: 0 12px 26px rgba(0,0,0,0.05); transition: 0.25s; text-align: center; }
+        .product-card:hover { transform: translateY(-8px); }
+        .product-img { width: 100%; height: 220px; object-fit: cover; }
+        .product-info { padding: 20px 18px 26px; }
+        .product-title { font-size: 1.4rem; font-weight: 700; }
+        .product-price { font-size: 1.5rem; font-weight: 800; color: #2b6e3c; margin: 10px 0; }
+        .product-desc { font-size: 0.85rem; color: #6b6e5c; margin-bottom: 16px; }
+        .cart-btn { background: #2b6e3c; border: none; padding: 12px 20px; border-radius: 40px; color: white; font-weight: 600; width: 90%; cursor: pointer; }
+        .filter-tabs { display: flex; justify-content: center; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+        .filter-btn { background: #edece2; border: none; padding: 10px 24px; border-radius: 40px; font-weight: 600; cursor: pointer; }
+        .filter-btn.active, .filter-btn:hover { background: #2b6e3c; color: white; }
+        .contact { background: #1c2f1e; color: #f0f2e6; padding: 70px 0 30px; }
+        .footer-bottom { text-align: center; padding-top: 50px; border-top: 1px solid #3a5a39; margin-top: 40px; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; border-radius: 32px; padding: 32px; width: 420px; max-width: 90%; text-align: center; position: relative; }
+        .modal-content h2 { margin-bottom: 24px; color: #2b6e3c; }
+        .modal-content input { width: 100%; padding: 14px 18px; margin: 12px 0; border: 1px solid #ddd; border-radius: 60px; }
+        .modal-content button { width: 100%; padding: 14px; margin-top: 16px; background: #2b6e3c; color: white; border: none; border-radius: 60px; font-weight: 700; cursor: pointer; }
+        .error-msg { color: #dc3545; font-size: 0.8rem; margin-top: 12px; }
+        .close-modal { position: absolute; top: 16px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+        @media (max-width: 768px) { .hero-content h1 { font-size: 2rem; } .hero-grid { flex-direction: column; } .hero-slideshow { height: 250px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-wrapper">
+            <div class="logo" onclick="navigateTo('home')">Farm<span>Store</span>🐄</div>
+            <div class="nav-links">
+                <a onclick="navigateTo('home')" id="nav-home">Beranda</a>
+                <a onclick="navigateTo('animals')" id="nav-animals">Hewan Ternak</a>
+                <a onclick="navigateTo('contact')" id="nav-contact">Kontak</a>
+                <div id="auth-section"><a id="loginBtnNav" class="btn-outline">Masuk</a></div>
+            </div>
+        </div>
+    </nav>
+    <main id="app-root"><div id="page-content">Memuat...</div></main>
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <input type="text" id="loginUsername" placeholder="Username">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="handleLogin()">Masuk</button>
+            <div id="loginError" class="error-msg"></div>
+            <p style="margin-top:16px;font-size:0.8rem;">Demo: user/user123 | admin/admin123</p>
+        </div>
+    </div>
+    <script>
+        let products = [
+            { id:1, name:"Sapi Limosin", price:"Rp 18.500.000", desc:"Sapi pedaging premium 450-550kg", image:"https://images.unsplash.com/photo-1535268647677-300d2122e436?w=600&h=400&fit=crop", category:"sapi" },
+            { id:2, name:"Kambing Etawa", price:"Rp 2.450.000", desc:"Peranakan unggul bobot 35-40kg", image:"https://images.unsplash.com/photo-1524024974431-b39ccf726cc9?w=600&h=400&fit=crop", category:"kambing" },
+            { id:3, name:"Domba Garut", price:"Rp 2.850.000", desc:"Domba aduh & gemuk 40-50kg", image:"https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600&h=400&fit=crop", category:"domba" },
+            { id:4, name:"Ayam Kampung Super", price:"Rp 65.000", desc:"Sehat & lincah", image:"https://images.unsplash.com/photo-1567840455536-5a7b5db0e357?w=600&h=400&fit=crop", category:"ayam" },
+            { id:5, name:"Ayam Pedaging", price:"Rp 48.000", desc:"Panen cepat 28-32 hari", image:"https://images.unsplash.com/photo-1612178991541-b48cc8a92da3?w=600&h=400&fit=crop", category:"ayam" },
+            { id:6, name:"Ayam Petelur", price:"Rp 85.000", desc:"Produksi 250-280 butir/tahun", image:"https://images.unsplash.com/photo-1598272875659-6e74f38b2cfb?w=600&h=400&fit=crop", category:"ayam" },
+            { id:7, name:"Bebek Petelur", price:"Rp 95.000", desc:"Telur tinggi", image:"https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&h=400&fit=crop", category:"bebek" },
+            { id:8, name:"Bebek Pedaging", price:"Rp 120.000", desc:"Daging gurih", image:"https://images.unsplash.com/photo-1559181567-c19fdc0acb4f?w=600&h=400&fit=crop", category:"bebek" }
+        ];
+        let userOrders = JSON.parse(localStorage.getItem("userOrders")) || [];
+        let currentUser = JSON.parse(sessionStorage.getItem("currentUser")) || null;
+        let currentPage = "home";
+        let currentFilter = "semua";
+        const isAdmin = () => currentUser && currentUser.role === "admin";
+        function updateNavbarUI() {
+            const authSection = document.getElementById("auth-section");
+            if(currentUser) {
+                authSection.innerHTML = `<div class="user-info"><i class="fas fa-user-circle"></i> ${currentUser.username} ${isAdmin()?"(Admin)":""}<button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</button></div>`;
+            } else {
+                authSection.innerHTML = `<a id="loginBtnNav" class="btn-outline">Masuk</a>`;
+                document.getElementById("loginBtnNav")?.addEventListener("click",openLoginModal);
+            }
+            const existingAdminNav = document.getElementById("nav-admin");
+            if(isAdmin() && !existingAdminNav) {
+                const adminLink = document.createElement("a");
+                adminLink.id = "nav-admin";
+                adminLink.innerText = "Dashboard Admin";
+                adminLink.onclick = () => alert(`Admin Dashboard\nTotal Hewan: ${products.length}\nTotal Pesanan: ${userOrders.length}`);
+                document.querySelector(".nav-links").insertBefore(adminLink, authSection);
+            } else if(!isAdmin() && existingAdminNav) existingAdminNav.remove();
+        }
+        function logout() { currentUser = null; sessionStorage.removeItem("currentUser"); navigateTo("home"); updateNavbarUI(); }
+        function renderHomePage() { return `<header class="hero"><div class="container hero-grid"><div class="hero-content"><div class="hero-badge"><i class="fas fa-tractor"></i> Peternak Terpercaya</div><h1>Hewan Ternak Sehat &<br>Berkualitas</h1><p>Dapatkan kambing, sapi, ayam, bebek dengan harga terbaik.</p><button class="btn-primary" onclick="navigateTo('animals')">Lihat Koleksi →</button></div><div class="hero-slideshow"><img src="https://images.unsplash.com/photo-1546443048-1e6c8f7b8b6c?w=800&h=450&fit=crop" alt="ternak"></div></div></header><section class="features"><div class="container"><h2 class="section-title">Mengapa Kami?</h2><div class="feature-grid">${["Vaksin Lengkap","Gratis Kirim","Garansi Sehat","Pendampingan"].map(t=>`<div class="feature-card"><i class="fas fa-check-circle"></i><h3>${t}</h3><p>Layanan terbaik</p></div>`).join("")}</div></div></section>`; }
+        function renderAnimalsPage() {
+            let filtered = currentFilter==="semua"? products : products.filter(p=>p.category===currentFilter);
+            let categories = ["semua","sapi","kambing","domba","ayam","bebek"];
+            return `<section style="padding:60px 0"><div class="container"><h2 class="section-title">Koleksi Hewan Ternak</h2><p class="section-sub">Pilih hewan idaman anda</p><div class="filter-tabs">${categories.map(c=>`<button class="filter-btn ${currentFilter===c?"active":""}" onclick="setFilter('${c}')">${c.charAt(0).toUpperCase()+c.slice(1)}</button>`).join("")}</div><div class="product-grid">${filtered.map(p=>`<div class="product-card"><img class="product-img" src="${p.image}"><div class="product-info"><div class="product-title">${p.name}</div><div class="product-price">${p.price}</div><div class="product-desc">${p.desc}</div><button class="cart-btn" onclick="orderProduct(${p.id},'${p.name}','${p.price}')">Pesan Sekarang</button></div></div>`).join("")}</div></div></section>`;
+        }
+        function renderContactPage() { return `<section style="padding:60px 0"><div class="container"><h2 class="section-title">Hubungi Kami</h2><div style="display:flex;flex-wrap:wrap;gap:40px"><div><h3>FarmStore Indonesia</h3><p><i class="fas fa-map-marker-alt"></i> Jl. Peternakan No.88, Sleman, Yogyakarta</p><p><i class="fab fa-whatsapp"></i> +62 812 3456 7890</p><p><i class="fas fa-envelope"></i> hello@farmstore.id</p></div></div></div></section>`; }
+        function orderProduct(id,name,price) { if(!currentUser){ alert("Silakan login dulu"); openLoginModal(); return; } let qty = prompt(`Pesan ${name} (${price})\nJumlah:`,`1`); if(qty && !isNaN(parseInt(qty))){ userOrders.push({id:Date.now(),productId:id,productName:name,price:price,qty:parseInt(qty),customer:currentUser.username,date:new Date().toISOString()}); localStorage.setItem("userOrders",JSON.stringify(userOrders)); alert(`✅ Pesanan ${name} x${qty} berhasil!`); } }
+        function loadPage() { document.getElementById("page-content").innerHTML = currentPage==="home"?renderHomePage():currentPage==="animals"?renderAnimalsPage():renderContactPage(); document.querySelectorAll(".nav-links a").forEach(l=>l.classList.remove("active")); document.getElementById(`nav-${currentPage}`)?.classList.add("active"); }
+        window.navigateTo = (page) => { currentPage = page; currentFilter = "semua"; loadPage(); window.scrollTo({top:0}); };
+        window.setFilter = (filter) => { currentFilter = filter; loadPage(); };
+        function openLoginModal() { document.getElementById("loginModal").style.display = "flex"; }
+        function closeLoginModal() { document.getElementById("loginModal").style.display = "none"; document.getElementById("loginError").innerText = ""; }
+        function handleLogin() { let u = document.getElementById("loginUsername").value.trim(); let p = document.getElementById("loginPassword").value.trim(); if(u==="user" && p==="user123") currentUser = { username:"user", role:"user" }; else if(u==="admin" && p==="admin123") currentUser = { username:"admin", role:"admin" }; else { document.getElementById("loginError").innerText = "Username atau password salah!"; return; } sessionStorage.setItem("currentUser",JSON.stringify(currentUser)); closeLoginModal(); updateNavbarUI(); navigateTo("home"); }
+        window.onclick = (e) => { if(e.target === document.getElementById("loginModal")) closeLoginModal(); };
+        document.addEventListener("DOMContentLoaded", () => { updateNavbarUI(); navigateTo("home"); });
+    </script>
+</body>
+</html>
